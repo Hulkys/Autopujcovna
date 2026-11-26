@@ -1,4 +1,6 @@
 
+using Autopujcovna.Repositories;
+using Autopujcovna.Services;
 using Scalar.AspNetCore;
 //registrace sluzeb
 var builder = WebApplication.CreateBuilder(args);
@@ -8,6 +10,9 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi(); //vygeneruje popis API
+
+builder.Services.AddSingleton<IBranchRepository, InMemoryBranchRepository>();
+builder.Services.AddScoped<BranchService>();
 
 var app = builder.Build();
 

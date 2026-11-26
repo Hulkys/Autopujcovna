@@ -1,4 +1,5 @@
 ﻿using Autopujcovna.Entities;
+using Autopujcovna.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Autopujcovna.Controllers
@@ -7,13 +8,19 @@ namespace Autopujcovna.Controllers
     [Route("api/branches")]
     public class BranchesController :  ControllerBase
     {
+        private readonly BranchService _service;
+        public BranchesController(BranchService service)
+        {
+            _service = service;
+        }
         private static readonly List<Branch> _branch = new List<Branch>
         {
             new Branch {Id = 1, Name = "Kamil", Adress = "Javornice 350"},
             new Branch {Id = 2, Name = "Emil", Adress = "Javornice 450"}
         };
-        public ActionResult<List<Branch>> GetAll()
+        public async Task<ActionResult<List<Branch>>> GetAll()
         {
+            List<Branch> branches = await _service.GetAllAsync();
             return Ok(_branch);
         }
 

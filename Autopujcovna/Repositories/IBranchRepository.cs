@@ -1,6 +1,9 @@
-﻿namespace Autopujcovna.Repositories
+using Autopujcovna.Entities;
+
+namespace Autopujcovna.Repositories;
+
+public interface IBranchRepository
 {
-    public class IBranchRepository
-    {
-    }
+    Task<List<Branch>> GetAllAsync();
+    Task<Branch?> GetByIdAsync(int id);
 }

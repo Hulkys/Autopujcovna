@@ -1,6 +1,41 @@
-@Autopujcovna_HostAddress = http://localhost:5260
+@Autopujcovna_HostAddress = https://localhost:7060
 
-GET {{Autopujcovna_HostAddress}}/weatherforecast/
+### branches - Seznam
+GET {{Autopujcovna_HostAddress}}/api/branches
 Accept: application/json
 
-###
+### branches - Existujici ID
+GET {{Autopujcovna_HostAddress}}/api/branches/1
+Accept: application/json
+
+### branches - Neexistujici ID
+GET {{Autopujcovna_HostAddress}}/api/branches/999
+Accept: application/json
+
+### branches - Nulove ID
+GET {{Autopujcovna_HostAddress}}/api/branches/0
+Accept: application/json
+
+### branches - Zaporne ID
+GET {{Autopujcovna_HostAddress}}/api/branches/-1
+Accept: application/json
+
+### cars - Seznam
+GET {{Autopujcovna_HostAddress}}/api/cars
+Accept: application/json
+
+### cars - Existujici ID
+GET {{Autopujcovna_HostAddress}}/api/cars/1
+Accept: application/json
+
+### cars - Neexistujici ID
+GET {{Autopujcovna_HostAddress}}/api/cars/999
+Accept: application/json
+
+### cars - Nulove ID
+GET {{Autopujcovna_HostAddress}}/api/cars/0
+Accept: application/json
+
+### cars - Zaporne ID
+GET {{Autopujcovna_HostAddress}}/api/cars/-1
+Accept: application/json

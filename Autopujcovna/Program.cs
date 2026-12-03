@@ -14,6 +14,9 @@ builder.Services.AddOpenApi(); //vygeneruje popis API
 builder.Services.AddSingleton<IBranchRepository, InMemoryBranchRepository>();
 builder.Services.AddScoped<BranchService>();
 
+builder.Services.AddSingleton<ICarRepository, InMemoryCarRepository>();
+builder.Services.AddScoped<CarService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
